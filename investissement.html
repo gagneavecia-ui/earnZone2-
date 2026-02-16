@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>EarnZone - Investissement Pétrole</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ===== VARIABLES GLOBALES - VERSION NOIRE ===== */
+    :root {
+      --primary: #00ffcc;
+      --primary-dark: #00cca3;
+      --secondary: #ff4d94;
+      --accent: #9d4edd;
+      --bg-dark: #000000;
+      --bg-medium: #0a0a0a;
+      --bg-light: #1a1a1a;
+      --text-light: #ffffff;
+      --text-dim: #cccccc;
+      --card-bg: rgba(20, 20, 20, 0.8);
+      --card-border: rgba(255, 255, 255, 0.05);
+      --success: #4cff4c;
+      --warning: #ffcc00;
+      --danger: #ff4757;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+      --glow: 0 0 15px rgba(0, 255, 204, 0.3);
+      
+      /* Couleurs des packs */
+      --bronze: #cd7f32;
+      --silver: #c0c0c0;
+      --gold: #ffd700;
+      --platinum: #e5e4e2;
+      --diamond: #b9f2ff;
+    }
+
+    /* ===== RESET ET STYLES DE BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background: #000000;
+      color: var(--text-light);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-bottom: 100px;
+      position: relative;
+    }
+
+    /* Effet de fond */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(0, 255, 204, 0.05) 0%, transparent 40%),
+                  radial-gradient(circle at 80% 70%, rgba(157, 78, 221, 0.05) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 20px 15px;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .back-btn {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      transition: var(--transition);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .back-btn:hover {
+      background: rgba(0, 255, 204, 0.1);
+      border-color: var(--primary);
+      transform: translateX(-5px);
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--text-light), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-title i {
+      color: var(--primary);
+    }
+
+    .balance-display {
+      background: rgba(0, 255, 204, 0.05);
+      border: 1px solid rgba(0, 255, 204, 0.1);
+      border-radius: 15px;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--primary);
+      backdrop-filter: blur(10px);
+    }
+
+    /* ===== CONTENEUR PRINCIPAL ===== */
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* ===== CARTE PRÉSENTATION ===== */
+    .hero-card {
+      background: rgba(10, 10, 10, 0.9);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .hero-icon {
+      font-size: 48px;
+      color: var(--primary);
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 15px var(--glow));
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, var(--text-light), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 100px;
+      padding: 15px 25px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .hero-stat-item {
+      text-align: center;
+    }
+
+    .hero-stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== SECTION SOLDE ===== */
+    .balance-section {
+      background: rgba(10, 10, 10, 0.9);
+      border-radius: 20px;
+      padding: 20px 25px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(0, 255, 204, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .balance-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .balance-info-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: black;
+      box-shadow: 0 5px 15px rgba(0, 255, 204, 0.3);
+    }
+
+    .balance-info-text h3 {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .balance-info-text .amount {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .balance-action {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 50px;
+      padding: 12px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      text-decoration: none;
+      color: var(--text-light);
+    }
+
+    .balance-action:hover {
+      background: rgba(0, 255, 204, 0.1);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .balance-action i {
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .balance-action span {
+      font-size: 12px;
+      color: var(--text-dim);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* ===== TITRES DE SECTION ===== */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: var(--primary);
+      font-size: 24px;
+    }
+
+    .section-badge {
+      background: rgba(0, 255, 204, 0.1);
+      border: 1px solid rgba(0, 255, 204, 0.2);
+      border-radius: 100px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* ===== BOUTON EFFACER (comme dans retirer.html) ===== */
+    .clear-history-btn {
+      background: rgba(255, 71, 87, 0.1);
+      border: 1px solid rgba(255, 71, 87, 0.2);
+      color: var(--danger);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(5px);
+    }
+
+    .clear-history-btn:hover {
+      background: rgba(255, 71, 87, 0.2);
+      border-color: var(--danger);
+      transform: translateY(-2px);
+    }
+
+    /* ===== GRILLE DES PACKS ===== */
+    .packs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    /* ===== CARTE DE PACK ===== */
+    .pack-card {
+      background: rgba(10, 10, 10, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .pack-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 40px rgba(0, 255, 204, 0.2);
+    }
+
+    .pack-header {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .pack-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .pack-bronze .pack-icon { 
+      background: linear-gradient(135deg, var(--bronze), #8b4513);
+      box-shadow: 0 5px 15px rgba(205, 127, 50, 0.3);
+    }
+    .pack-silver .pack-icon { 
+      background: linear-gradient(135deg, var(--silver), #696969);
+      box-shadow: 0 5px 15px rgba(192, 192, 192, 0.3);
+    }
+    .pack-gold .pack-icon { 
+      background: linear-gradient(135deg, var(--gold), #b8860b);
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    }
+    .pack-platinum .pack-icon { 
+      background: linear-gradient(135deg, var(--platinum), #a9a9a9);
+      box-shadow: 0 5px 15px rgba(229, 228, 226, 0.3);
+    }
+    .pack-diamond .pack-icon { 
+      background: linear-gradient(135deg, var(--diamond), #4682b4);
+      box-shadow: 0 5px 15px rgba(185, 242, 255, 0.3);
+    }
+
+    .pack-icon i {
+      color: black;
+    }
+
+    .pack-info {
+      flex: 1;
+    }
+
+    .pack-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .pack-price {
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    .pack-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .pack-detail {
+      text-align: center;
+    }
+
+    .pack-detail-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .pack-detail-value {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .pack-return-value {
+      color: var(--primary);
+    }
+
+    .pack-total-value {
+      color: var(--success);
+    }
+
+    .pack-roi-badge {
+      grid-column: span 2;
+      background: rgba(0, 255, 204, 0.1);
+      border: 1px solid rgba(0, 255, 204, 0.2);
+      border-radius: 100px;
+      padding: 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .pack-footer {
+      padding: 0 20px 20px 20px;
+    }
+
+    .invest-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: black;
+      border: none;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 5px 15px rgba(0, 255, 204, 0.2);
+    }
+
+    .invest-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 255, 204, 0.4);
+    }
+
+    .invest-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* ===== SECTION MES INVESTISSEMENTS ===== */
+    .investments-section {
+      background: rgba(10, 10, 10, 0.9);
+      border-radius: 20px;
+      padding: 25px;
+      margin: 30px 0;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .investments-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    /* ===== SECTION HISTORIQUE ===== */
+    .history-section {
+      background: rgba(10, 10, 10, 0.9);
+      border-radius: 20px;
+      padding: 25px;
+      margin: 30px 0;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .history-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      transition: var(--transition);
+    }
+
+    .history-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateX(5px);
+    }
+
+    .history-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .history-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .bronze-icon { background: linear-gradient(135deg, var(--bronze), #8b4513); }
+    .silver-icon { background: linear-gradient(135deg, var(--silver), #696969); }
+    .gold-icon { background: linear-gradient(135deg, var(--gold), #b8860b); }
+    .platinum-icon { background: linear-gradient(135deg, var(--platinum), #a9a9a9); }
+    .diamond-icon { background: linear-gradient(135deg, var(--diamond), #4682b4); }
+
+    .history-icon i {
+      color: black;
+    }
+
+    .history-details h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .history-details p {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .history-amount {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-dim);
+    }
+
+    .empty-state i {
+      font-size: 48px;
+      color: var(--text-dim);
+      margin-bottom: 15px;
+      opacity: 0.3;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ===== NOTIFICATION ===== */
+    .notification {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--primary);
+      border-radius: 100px;
+      padding: 12px 24px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 90%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    }
+
+    .notification.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .notification-icon {
+      font-size: 20px;
+    }
+
+    .notification-success .notification-icon { color: var(--success); }
+    .notification-error .notification-icon { color: var(--danger); }
+    .notification-warning .notification-icon { color: var(--warning); }
+    .notification-info .notification-icon { color: var(--primary); }
+
+    .notification-content p {
+      font-size: 14px;
+      color: white;
+      margin: 0;
+    }
+
+    .notification-content strong {
+      color: var(--primary);
+    }
+
+    /* ===== BOUTON RETOUR RAPIDE ===== */
+    .quick-back-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: black;
+      padding: 16px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 255, 204, 0.4);
+      transition: var(--transition);
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .quick-back-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 255, 204, 0.6);
+    }
+
+    /* ===== DIALOGUE DE CONFIRMATION ===== */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 1999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .confirm-dialog {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      background: rgba(10, 10, 10, 0.98);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--primary);
+      border-radius: 30px;
+      padding: 30px;
+      width: 90%;
+      max-width: 380px;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .confirm-dialog.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .confirm-dialog-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      color: var(--primary);
+      font-size: 24px;
+    }
+
+    .confirm-dialog-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    .confirm-dialog-content {
+      margin-bottom: 15px;
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .confirm-dialog-details {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 25px;
+      font-size: 14px;
+      color: var(--text-dim);
+      border-left: 4px solid var(--primary);
+    }
+
+    .confirm-dialog-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .confirm-dialog-btn {
+      flex: 1;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+    }
+
+      .confirm-dialog-btn.cancel {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-light);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .confirm-dialog-btn.cancel:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .confirm-dialog-btn.confirm {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: black;
+      font-weight: 700;
+    }
+
+    .confirm-dialog-btn.confirm:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 255, 204, 0.4);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .header {
+        padding: 15px;
+      }
+      
+      .page-title {
+        font-size: 18px;
+      }
+      
+      .balance-section {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+      
+      .balance-info {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .balance-action {
+        width: 100%;
+      }
+      
+      .hero-stats {
+        gap: 15px;
+        padding: 15px;
+      }
+      
+      .pack-body {
+        grid-template-columns: 1fr;
+      }
+      
+      .pack-roi-badge {
+        grid-column: span 1;
+      }
+      
+      .notification {
+        bottom: 80px;
+        padding: 10px 20px;
+      }
+      
+      .history-item {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== OVERLAY ET DIALOGUE DE CONFIRMATION ===== -->
+  <div class="overlay" id="confirmOverlay"></div>
+  <div class="confirm-dialog" id="confirmDialog">
+    <div class="confirm-dialog-header">
+      <i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i>
+      <span class="confirm-dialog-title" id="confirmTitle">Confirmation</span>
+    </div>
+    <div class="confirm-dialog-content" id="confirmMessage"></div>
+    <div class="confirm-dialog-details" id="confirmDetails"></div>
+    <div class="confirm-dialog-buttons">
+      <button class="confirm-dialog-btn cancel" id="confirmCancelBtn">
+        <i class="fas fa-times"></i> Annuler
+      </button>
+      <button class="confirm-dialog-btn confirm" id="confirmOkBtn">
+        <i class="fas fa-check"></i> Confirmer
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <a href="index.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i>
+      Retour
+    </a>
+    
+    <div class="page-title">
+      <i class="fas fa-oil-well"></i>
+      Invest
+    </div>
+    
+    <div class="balance-display">
+      <i class="fas fa-coins"></i>
+      <span id="currentBalance">0 FCFA</span>
+    </div>
+  </header>
+
+  <!-- ===== CONTENU PRINCIPAL ===== -->
+  <div class="container">
+    
+    <!-- ===== CARTE PRÉSENTATION ===== -->
+    <div class="hero-card">
+      <div class="hero-icon">
+        <i class="fas fa-oil-can"></i>
+      </div>
+      <h1 class="hero-title">Investissement Pétrole</h1>
+      <p class="hero-description">
+        Investissez dans des packs pétroliers et recevez des gains quotidiens garantis de rendement sur chaque investissement.
+      </p>
+      
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <div class="hero-stat-value">+40%</div>
+          <div class="hero-stat-label">Rendement</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-value">24h</div>
+          <div class="hero-stat-label">Paiement</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- ===== SECTION SOLDE ===== -->
+    <div class="balance-section">
+      <div class="balance-info">
+        <div class="balance-info-icon">
+          <i class="fas fa-wallet"></i>
+        </div>
+        <div class="balance-info-text">
+          <h3>Solde disponible</h3>
+          <div class="amount" id="availableBalance">0 FCFA</div>
+        </div>
+      </div>
+      <a href="retirer.html" class="balance-action">
+        <i class="fas fa-arrow-right"></i>
+        <span>Retirer</span>
+      </a>
+    </div>
+    
+    <!-- ===== TITRE SECTION ===== -->
+    <div class="section-header">
+      <h2 class="section-title">
+        <i class="fas fa-boxes"></i>
+        Plans d'investissement
+      </h2>
+      <span class="section-badge">5 plans</span>
+    </div>
+    
+    <!-- ===== GRILLE DES PACKS ===== -->
+    <div class="packs-grid" id="packsGrid">
+      
+      <!-- Pack Bronze -->
+      <div class="pack-card pack-bronze" data-pack="bronze">
+        <div class="pack-header">
+          <div class="pack-icon">
+            <i class="fas fa-medal"></i>
+          </div>
+          <div class="pack-info">
+            <div class="pack-name">Pack Bronze</div>
+            <div class="pack-price">500 FCFA</div>
+          </div>
+        </div>
+        
+        <div class="pack-body">
+          <div class="pack-detail">
+            <div class="pack-detail-label">Gain journalier</div>
+            <div class="pack-detail-value pack-return-value">+100 FCFA</div>
+          </div>
+          <div class="pack-detail">
+            <div class="pack-detail-label">Gain total</div>
+            <div class="pack-detail-value pack-total-value">5000 FCFA</div>
+          </div>
+          <div class="pack-roi-badge">
+            <i class="fas fa-chart-line"></i> +4500 FCFA net
+          </div>
+        </div>
+        
+        <div class="pack-footer">
+          <button class="invest-btn" onclick="buyPack('bronze')">
+            <i class="fas fa-shopping-cart"></i>
+            INVESTIR 500 FCFA
+          </button>
+        </div>
+      </div>
+      
+      <!-- Pack Argent -->
+      <div class="pack-card pack-silver" data-pack="silver">
+        <div class="pack-header">
+          <div class="pack-icon">
+            <i class="fas fa-medal"></i>
+          </div>
+          <div class="pack-info">
+            <div class="pack-name">Pack Argent</div>
+            <div class="pack-price">5 000 FCFA</div>
+          </div>
+        </div>
+        
+        <div class="pack-body">
+          <div class="pack-detail">
+            <div class="pack-detail-label">Gain journalier</div>
+            <div class="pack-detail-value pack-return-value">+1 000 FCFA</div>
+          </div>
+          <div class="pack-detail">
+            <div class="pack-detail-label">Gain total</div>
+            <div class="pack-detail-value pack-total-value">14 000 FCFA</div>
+          </div>
+          <div class="pack-roi-badge">
+            <i class="fas fa-chart-line"></i> +9 000 FCFA net
+          </div>
+        </div>
+        
+        <div class="pack-footer">
+          <button class="invest-btn" onclick="buyPack('silver')">
+            <i class="fas fa-shopping-cart"></i>
+            INVESTIR 5 000 FCFA
+          </button>
+        </div>
+      </div>
+      
+      <!-- Pack Or -->
+      <div class="pack-card pack-gold" data-pack="gold">
+        <div class="pack-header">
+          <div class="pack-icon">
+            <i class="fas fa-crown"></i>
+          </div>
+          <div class="pack-info">
+            <div class="pack-name">Pack Or</div>
+            <div class="pack-price">10 000 FCFA</div>
+          </div>
+        </div>
+        
+        <div class="pack-body">
+          <div class="pack-detail">
+            <div class="pack-detail-label">Gain journalier</div>
+            <div class="pack-detail-value pack-return-value">+2 000 FCFA</div>
+          </div>
+          <div class="pack-detail">
+            <div class="pack-detail-label">Gain total</div>
+            <div class="pack-detail-value pack-total-value">14 000 FCFA</div>
+          </div>
+          <div class="pack-roi-badge">
+            <i class="fas fa-chart-line"></i> +4 000 FCFA net
+          </div>
+        </div>
+        
+        <div class="pack-footer">
+          <button class="invest-btn" onclick="buyPack('gold')">
+            <i class="fas fa-shopping-cart"></i>
+            INVESTIR 10 000 FCFA
+          </button>
+        </div>
+      </div>
+      
+      <!-- Pack Platine -->
+      <div class="pack-card pack-platinum" data-pack="platinum">
+        <div class="pack-header">
+          <div class="pack-icon">
+            <i class="fas fa-gem"></i>
+          </div>
+          <div class="pack-info">
+            <div class="pack-name">Pack Platine</div>
+            <div class="pack-price">20 000 FCFA</div>
+          </div>
+        </div>
+        
+        <div class="pack-body">
+          <div class="pack-detail">
+            <div class="pack-detail-label">Gain journalier</div>
+            <div class="pack-detail-value pack-return-value">+6 000 FCFA</div>
+          </div>
+          <div class="pack-detail">
+            <div class="pack-detail-label">Gain total</div>
+            <div class="pack-detail-value pack-total-value">24 000 FCFA</div>
+          </div>
+          <div class="pack-roi-badge">
+            <i class="fas fa-chart-line"></i> +4000 FCFA net
+          </div>
+        </div>
+        
+        <div class="pack-footer">
+          <button class="invest-btn" onclick="buyPack('platinum')">
+            <i class="fas fa-shopping-cart"></i>
+            INVESTIR 20 000 FCFA
+          </button>
+        </div>
+      </div>
+      
+      <!-- Pack Diamant -->
+      <div class="pack-card pack-diamond" data-pack="diamond">
+        <div class="pack-header">
+          <div class="pack-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <div class="pack-info">
+            <div class="pack-name">Pack Diamant</div>
+            <div class="pack-price">50 000 FCFA</div>
+          </div>
+        </div>
+        
+        <div class="pack-body">
+          <div class="pack-detail">
+            <div class="pack-detail-label">Gain journalier</div>
+            <div class="pack-detail-value pack-return-value">+20 000 FCFA</div>
+          </div>
+          <div class="pack-detail">
+            <div class="pack-detail-label">Gain total</div>
+            <div class="pack-detail-value pack-total-value">60 000 FCFA</div>
+          </div>
+          <div class="pack-roi-badge">
+            <i class="fas fa-chart-line"></i> +10 000 FCFA net
+          </div>
+        </div>
+        
+        <div class="pack-footer">
+          <button class="invest-btn" onclick="buyPack('diamond')">
+            <i class="fas fa-shopping-cart"></i>
+            INVESTIR 50 000 FCFA
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- ===== MES INVESTISSEMENTS ACTIFS ===== -->
+    <section class="investments-section">
+      <h2 class="section-title">
+        <i class="fas fa-chart-line"></i>
+        Mes investissements
+      </h2>
+      
+      <div id="activeInvestments">
+        <div class="empty-state">
+          <i class="fas fa-chart-line"></i>
+          <p>Aucun investissement actif</p>
+          <p style="font-size: 12px;">Achetez un pack pour commencer à gagner</p>
+        </div>
+      </div>
+    </section>
+    
+  <!-- ===== HISTORIQUE DES INVESTISSEMENTS ===== -->
+    <section class="history-section">
+      <div class="history-header">
+        <h2 class="section-title">
+          <i class="fas fa-history"></i>
+          Historique
+        </h2>
+        
+        <button class="clear-history-btn" id="clearHistoryBtn">
+          <i class="fas fa-trash-alt"></i> Effacer
+        </button>
+      </div>
+      
+      <div id="investmentHistory">
+        <div class="empty-state">
+          <i class="fas fa-history"></i>
+          <p>Aucun historique</p>
+        </div>
+      </div>
+    </section>
+    <!-- Ajouter ceci après la section solde ou dans l'en-tête -->
+<div class="investment-limit-info" style="background: rgba(255,255,255,0.02); border-radius: 10px; padding: 10px; margin-bottom: 15px; text-align: center; border: 1px solid rgba(255,255,255,0.03);">
+  <i class="fas fa-clock" style="color: var(--warning);"></i>
+  <span id="investmentLimitText">Prochain investissement disponible maintenant</span>
+</div>
+    
+  </div>
+
+  <!-- ===== BOUTON RETOUR RAPIDE ===== -->
+  <a href="index.html" class="quick-back-btn">
+    <i class="fas fa-home"></i>
+    Retour à l'accueil
+  </a>
+
+  <script>
+    // ============================================
+    // DONNÉES UTILISATEUR
+    // ============================================
+    let userData = null;
+    let userId = null;
+    
+    // ============================================
+    // DONNÉES D'INVESTISSEMENT
+    // ============================================
+    let investments = {
+      active: [],
+      completed: []
+    };
+    
+    // Configuration des packs
+    const packs = {
+      bronze: { name: 'Bronze', price: 500, dailyReturn: 100, totalDays: 50, durationHours: 1200, icon: 'fa-medal' },
+      silver: { name: 'Argent', price: 5000, dailyReturn: 1000, totalDays: 14, durationHours: 336, icon: 'fa-medal' },
+      gold: { name: 'Or', price: 10000, dailyReturn: 2000, totalDays: 7, durationHours: 168, icon: 'fa-crown' },
+      platinum: { name: 'Platine', price: 20000, dailyReturn: 6000, totalDays: 5, durationHours: 120, icon: 'fa-gem' },
+      diamond: { name: 'Diamant', price: 50000, dailyReturn: 20000, totalDays: 3, durationHours: 72, icon: 'fa-star' }
+    };
+    
+    // ============================================
+    // INITIALISATION
+    // ============================================
+    function init() {
+      loadUserData();
+      loadInvestments();
+      setupEventListeners();
+      updateUI();
+      startInvestmentChecker();
+    }
+    
+    // ============================================
+    // CHARGER LES DONNÉES UTILISATEUR
+    // ============================================
+    function loadUserData() {
+      userId = localStorage.getItem('earnzone_current_user');
+      
+      if (!userId) {
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      const userDataStr = localStorage.getItem(`earnzone_user_${userId}`);
+      
+      if (userDataStr) {
+        userData = JSON.parse(userDataStr);
+        updateBalanceDisplay();
+      } else {
+        window.location.href = 'login.html';
+      }
+    }
+    
+    // ============================================
+    // CHARGER LES INVESTISSEMENTS
+    // ============================================
+    function loadInvestments() {
+      const investmentsStr = localStorage.getItem(`investments_${userId}`);
+      
+      if (investmentsStr) {
+        investments = JSON.parse(investmentsStr);
+      } else {
+        investments = { active: [], completed: [] };
+        saveInvestments();
+      }
+      
+      renderInvestments();
+      renderHistory();
+    }
+    
+    // ============================================
+    // SAUVEGARDER LES INVESTISSEMENTS
+    // ============================================
+    function saveInvestments() {
+      localStorage.setItem(`investments_${userId}`, JSON.stringify(investments));
+    }
+    
+    // ============================================
+    // METTRE À JOUR LE SOLDE
+    // ============================================
+    function updateBalanceDisplay() {
+      if (!userData) return;
+      
+      const balance = userData.balance || 0;
+      document.getElementById('currentBalance').textContent = formatCurrency(balance) + ' FCFA';
+      document.getElementById('availableBalance').textContent = formatCurrency(balance) + ' FCFA';
+    }
+    
+    // ============================================
+    // METTRE À JOUR L'INTERFACE
+    // ============================================
+    function updateUI() {
+  updateBalanceDisplay();
+  
+  // Mettre à jour le texte de limite d'investissement
+  const limitText = document.getElementById('investmentLimitText');
+  if (limitText) {
+    const timeLeft = getTimeUntilNextInvestment();
+    if (timeLeft) {
+      limitText.innerHTML = `<i class="fas fa-hourglass-half" style="color: var(--warning);"></i> Prochain investissement dans ${timeLeft}`;
+    } else {
+      limitText.innerHTML = `<i class="fas fa-check-circle" style="color: var(--success);"></i> Vous pouvez investir maintenant !`;
+    }
+  }
+}
+    
+    // ============================================
+    // CONFIGURER LES ÉVÉNEMENTS
+    // ============================================
+    function setupEventListeners() {
+      document.getElementById('clearHistoryBtn').addEventListener('click', clearInvestmentHistory);
+    }
+  
+  // ============================================
+// VÉRIFIER SI L'UTILISATEUR PEUT INVESTIR AUJOURD'HUI
+// ============================================
+function canInvestToday() {
+  const today = new Date().toDateString();
+  const lastInvestmentDate = localStorage.getItem(`last_investment_date_${userId}`);
+  
+  // Si c'est la première fois qu'il investit
+  if (!lastInvestmentDate) {
+    return true;
+  }
+  
+  // Vérifier si le dernier investissement date d'aujourd'hui
+  return lastInvestmentDate !== today;
+}
+
+// ============================================
+// ENREGISTRER LA DATE DU DERNIER INVESTISSEMENT
+// ============================================
+function recordInvestment() {
+  const today = new Date().toDateString();
+  localStorage.setItem(`last_investment_date_${userId}`, today);
+}
+    
+    // ============================================
+    // ACHETER UN PACK
+    // ============================================
+    window.buyPack = function(packKey) {
+  if (!userData) return;
+  
+  // ===== VÉRIFICATION DE LA LIMITE QUOTIDIENNE =====
+  if (!canInvestToday()) {
+    showNotification('⏰ Limite atteinte', 'Vous ne pouvez investir qu\'une fois par jour. Revenez demain !', 'warning');
+    return;
+  }
+  // ===== FIN DE LA VÉRIFICATION =====
+  
+  const pack = packs[packKey];
+  const balance = userData.balance || 0;
+  
+  if (balance < pack.price) {
+    showNotification('❌ Solde insuffisant', `Il vous manque ${formatCurrency(pack.price - balance)} FCFA`, 'error');
+    return;
+  }
+  
+  const hasActivePack = investments.active.some(inv => inv.pack === packKey);
+  if (hasActivePack) {
+    showNotification('❌ Pack déjà actif', 'Vous avez déjà un pack ' + pack.name + ' en cours', 'warning');
+    return;
+  }
+  
+  showConfirmationDialog(
+    'Confirmer l\'investissement',
+    `Acheter le pack ${pack.name} ?`,
+    `💰 Prix: ${formatCurrency(pack.price)} FCFA\n📈 Gain journalier: +${formatCurrency(pack.dailyReturn)} FCFA\n📊 Total sur ${pack.totalDays} jours: ${formatCurrency(pack.dailyReturn * pack.totalDays)} FCFA\n💵 Bénéfice net: +${formatCurrency(pack.dailyReturn * pack.totalDays - pack.price)} FCFA`,
+    function() {
+      userData.balance -= pack.price;
+      
+      // ===== ENREGISTRER LA DATE DE L'INVESTISSEMENT =====
+      recordInvestment();
+      // ===== FIN DE L'ENREGISTREMENT =====
+      
+      const now = new Date();
+      const endDate = new Date(now);
+      
+      // Durée selon le pack
+      let durationDays = 7; // valeur par défaut
+      if (packKey === 'bronze') durationDays = 50;
+      else if (packKey === 'silver') durationDays = 17;
+      else if (packKey === 'gold') durationDays = 7;
+      else if (packKey === 'platinum') durationDays = 5;
+      else if (packKey === 'diamond') durationDays = 3;
+      
+      endDate.setDate(endDate.getDate() + durationDays);
+      
+      const investment = {
+        id: 'inv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+        pack: packKey,
+        packName: pack.name,
+        amount: pack.price,
+        dailyReturn: pack.dailyReturn,
+        startDate: now.toISOString(),
+        endDate: endDate.toISOString(),
+        endTimestamp: endDate.getTime(),
+        currentDay: 1,
+        totalDays: pack.totalDays,
+        totalEarned: 0,
+        lastPayout: now.toISOString(),
+        status: 'active'
+      };
+      
+      investments.active.push(investment);
+      
+      localStorage.setItem(`earnzone_user_${userId}`, JSON.stringify(userData));
+      saveInvestments();
+      
+      updateUI();
+      renderInvestments();
+      
+      showNotification('✅ Investissement réussi !', `Pack ${pack.name} acheté`, 'success');
+    },
+    function() {
+      showNotification('❌ Annulé', 'Achat annulé', 'info');
+    }
+  );
+};
+    
+    // ============================================
+    // VÉRIFIER LES PAIEMENTS QUOTIDIENS
+    // ============================================
+    function checkDailyPayouts() {
+      let updated = false;
+      const now = new Date().getTime();
+      
+      investments.active.forEach((inv, index) => {
+        if (inv.status !== 'active') return;
+        
+        const lastPayout = new Date(inv.lastPayout).getTime();
+        const timeSinceLastPayout = now - lastPayout;
+        const hoursSinceLastPayout = timeSinceLastPayout / (1000 * 60 * 60);
+        
+        // Si 24 heures ou plus sont passées
+        if (hoursSinceLastPayout >= 24) {
+          const gain = inv.dailyReturn;
+          userData.balance += gain;
+          inv.totalEarned += gain;
+          inv.currentDay++;
+          inv.lastPayout = new Date().toISOString();
+          
+          if (inv.currentDay > inv.totalDays) {
+            inv.status = 'completed';
+            const completedInv = {...inv};
+            investments.completed.unshift(completedInv);
+            investments.active.splice(index, 1);
+            showNotification('💰 Investissement terminé !', `Pack ${inv.packName} : +${formatCurrency(inv.totalEarned)} FCFA`, 'success');
+          }
+          
+          updated = true;
+          showNotification('📈 Gain quotidien', `+${formatCurrency(gain)} FCFA - ${inv.packName}`, 'success');
+        }
+      });
+      
+      if (updated) {
+        localStorage.setItem(`earnzone_user_${userId}`, JSON.stringify(userData));
+        saveInvestments();
+        updateUI();
+        renderInvestments();
+        renderHistory();
+      }
+    }
+    
+    // ============================================
+    // METTRE À JOUR LE COMPTE À REBOURS
+    // ============================================
+    function updateCountdowns() {
+      const now = new Date().getTime();
+      let updated = false;
+      
+      investments.active.forEach((inv, index) => {
+        if (inv.status !== 'active') return;
+        
+        const endTime = inv.endTimestamp || new Date(inv.endDate).getTime();
+        const timeLeft = endTime - now;
+        
+        if (timeLeft <= 0) {
+          // Investissement terminé
+          inv.status = 'completed';
+          const completedInv = {...inv};
+          investments.completed.unshift(completedInv);
+          investments.active.splice(index, 1);
+          updated = true;
+          showNotification('✅ Investissement terminé', `Pack ${inv.packName} est arrivé à expiration`, 'info');
+        }
+      });
+      
+      if (updated) {
+        saveInvestments();
+        renderInvestments();
+        renderHistory();
+      } else {
+        // Mettre à jour l'affichage sans sauvegarder
+        renderInvestments();
+      }
+    }
+    
+    // ============================================
+    // DÉMARRER LE VÉRIFICATEUR
+    // ============================================
+    function startInvestmentChecker() {
+      // Vérifier les paiements toutes les minutes
+      setInterval(checkDailyPayouts, 60000);
+      
+      // Mettre à jour les compte à rebours toutes les secondes
+      setInterval(updateCountdowns, 1000);
+      
+      // Vérifier immédiatement au chargement
+      checkDailyPayouts();
+      updateCountdowns();
+    }
+    
+    // ============================================
+    // AFFICHER LES INVESTISSEMENTS
+    // ============================================
+    function renderInvestments() {
+      const container = document.getElementById('activeInvestments');
+      
+      if (investments.active.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-chart-line"></i>
+            <p>Aucun investissement actif</p>
+            <p style="font-size: 12px;">Achetez un pack pour commencer à gagner</p>
+          </div>
+        `;
+        return;
+      }
+      
+      let html = '';
+      const now = new Date().getTime();
+      
+      investments.active.forEach(inv => {
+        const progress = (inv.currentDay / inv.totalDays) * 100;
+        const remaining = inv.totalDays - inv.currentDay + 1;
+        
+        // Calcul du temps restant
+        const endTime = inv.endTimestamp || new Date(inv.endDate).getTime();
+        const timeLeft = endTime - now;
+        
+        let timeDisplay = '';
+        
+        if (timeLeft > 0) {
+          const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+          
+          if (days > 0) {
+            timeDisplay = `${days}j ${hours}h ${minutes}m ${seconds}s`;
+          } else if (hours > 0) {
+            timeDisplay = `${hours}h ${minutes}m ${seconds}s`;
+          } else if (minutes > 0) {
+            timeDisplay = `${minutes}m ${seconds}s`;
+          } else {
+            timeDisplay = `${seconds}s`;
+          }
+        } else {
+          timeDisplay = 'Terminé';
+        }
+        
+        // Calcul du prochain gain
+        const lastPayout = new Date(inv.lastPayout).getTime();
+        const nextPayout = lastPayout + (24 * 60 * 60 * 1000); // 24 heures plus tard
+        const timeToNextPayout = nextPayout - now;
+        
+        let nextPayoutDisplay = '';
+        
+        if (timeToNextPayout > 0) {
+          const hours = Math.floor(timeToNextPayout / (1000 * 60 * 60));
+          const minutes = Math.floor((timeToNextPayout % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((timeToNextPayout % (1000 * 60)) / 1000);
+          
+          if (hours > 0) {
+            nextPayoutDisplay = `${hours}h ${minutes}m`;
+          } else if (minutes > 0) {
+            nextPayoutDisplay = `${minutes}m ${seconds}s`;
+          } else {
+            nextPayoutDisplay = `${seconds}s`;
+          }
+        } else {
+          nextPayoutDisplay = 'Maintenant';
+        }
+        
+        html += `
+          <div style="background: rgba(255,255,255,0.02); border-radius: 15px; padding: 15px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.03);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+              <span style="font-weight: 600;">Pack ${inv.packName}</span>
+              <span style="color: var(--primary);">Jour ${inv.currentDay}/${inv.totalDays}</span>
+            </div>
+            
+            <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; margin-bottom: 10px;">
+              <div style="height: 100%; width: ${progress}%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 3px;"></div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px;">
+              <span>Investi: ${formatCurrency(inv.amount)} FCFA</span>
+              <span style="color: var(--success);">Gagné: ${formatCurrency(inv.totalEarned)} FCFA</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-dim); margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.03);">
+              <span><i class="fas fa-hourglass-half" style="color: var(--warning);"></i> Prochain gain: ${nextPayoutDisplay}</span>
+              <span><i class="fas fa-clock" style="color: var(--primary);"></i> Fin: ${timeDisplay}</span>
+            </div>
+          </div>
+        `;
+      });
+      
+      container.innerHTML = html;
+    }
+    
+    // ============================================
+    // AFFICHER L'HISTORIQUE
+    // ============================================
+    function renderHistory() {
+      const container = document.getElementById('investmentHistory');
+      
+      if (investments.completed.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-history"></i>
+            <p>Aucun historique</p>
+          </div>
+        `;
+        return;
+      }
+let html = '';
+      investments.completed.slice(0, 10).forEach(inv => {
+        const startDate = new Date(inv.startDate).toLocaleDateString('fr-FR');
+        const endDate = new Date(inv.endDate || inv.lastPayout).toLocaleDateString('fr-FR');
+        
+        html += `
+          <div class="history-item">
+            <div class="history-info">
+              <div class="history-icon ${inv.pack}-icon">
+                <i class="fas ${packs[inv.pack].icon}"></i>
+              </div>
+              <div class="history-details">
+                <h4>Pack ${inv.packName}</h4>
+                <p>${startDate} - ${endDate}</p>
+              </div>
+            </div>
+            <div class="history-amount">
+              +${formatCurrency(inv.totalEarned)} FCFA
+            </div>
+          </div>
+        `;
+      });
+      
+      container.innerHTML = html;
+    }
+    
+    // ============================================
+    // EFFACER L'HISTORIQUE
+    // ============================================
+    function clearInvestmentHistory() {
+      if (investments.completed.length === 0) {
+        showNotification('Aucun historique', 'Rien à effacer', 'warning');
+        return;
+      }
+      
+      showConfirmationDialog(
+        'Effacer l\'historique ?',
+        'Voulez-vous supprimer tout l\'historique des investissements terminés ?',
+        'Cette action est irréversible !',
+        function() {
+          investments.completed = [];
+          saveInvestments();
+          renderHistory();
+          showNotification('Historique effacé', 'Tous les investissements terminés ont été supprimés', 'success');
+        },
+        function() {
+          showNotification('Annulé', 'Historique conservé', 'info');
+        }
+      );
+    }
+    
+    // ============================================
+    // DIALOGUE DE CONFIRMATION
+    // ============================================
+    function showConfirmationDialog(title, message, details, onConfirm, onCancel) {
+      const overlay = document.getElementById('confirmOverlay');
+      const dialog = document.getElementById('confirmDialog');
+      const titleEl = document.getElementById('confirmTitle');
+      const messageEl = document.getElementById('confirmMessage');
+      const detailsEl = document.getElementById('confirmDetails');
+      const cancelBtn = document.getElementById('confirmCancelBtn');
+      const confirmBtn = document.getElementById('confirmOkBtn');
+      
+      titleEl.textContent = title;
+      messageEl.textContent = message;
+      detailsEl.innerHTML = details.replace(/\n/g, '<br>');
+      
+      function closeDialog() {
+        overlay.classList.remove('show');
+        dialog.classList.remove('show');
+        cancelBtn.removeEventListener('click', onCancelHandler);
+        confirmBtn.removeEventListener('click', onConfirmHandler);
+        overlay.removeEventListener('click', onOverlayClick);
+      }
+      
+      function onConfirmHandler() {
+        closeDialog();
+        if (onConfirm) onConfirm();
+      }
+      
+      function onCancelHandler() {
+        closeDialog();
+        if (onCancel) onCancel();
+      }
+      
+      function onOverlayClick(e) {
+        if (e.target === overlay) {
+          closeDialog();
+          if (onCancel) onCancel();
+        }
+      }
+      
+      cancelBtn.addEventListener('click', onCancelHandler);
+      confirmBtn.addEventListener('click', onConfirmHandler);
+      overlay.addEventListener('click', onOverlayClick);
+      
+      overlay.classList.add('show');
+      dialog.classList.add('show');
+    }
+    
+    // ============================================
+    // NOTIFICATION
+    // ============================================
+    function showNotification(title, message, type = 'success') {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type === 'error' ? 'notification-error' : type === 'warning' ? 'notification-warning' : type === 'info' ? 'notification-info' : 'notification-success'} show`;
+      
+      let icon = 'check-circle';
+      if (type === 'error') icon = 'exclamation-circle';
+      else if (type === 'warning') icon = 'exclamation-triangle';
+      else if (type === 'info') icon = 'info-circle';
+      
+      notification.innerHTML = `
+        <div class="notification-icon">
+          <i class="fas fa-${icon}"></i>
+        </div>
+        <div class="notification-content">
+          <p><strong>${title}</strong> ${message}</p>
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.classList.remove('show');
+        notification.style.transform = 'translateX(-50%) translateY(100px)';
+        setTimeout(() => notification.remove(), 300);
+      }, 2500);
+    }
+    
+    // ============================================
+    // FORMATER UNE VALEUR MONÉTAIRE
+    // ============================================
+    function formatCurrency(amount) {
+      return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+  
+  // ============================================
+// OBTENIR LE TEMPS RESTANT AVANT LE PROCHAIN INVESTISSEMENT
+// ============================================
+function getTimeUntilNextInvestment() {
+  const lastInvestmentDate = localStorage.getItem(`last_investment_date_${userId}`);
+  
+  if (!lastInvestmentDate) {
+    return null; // Peut investir maintenant
+  }
+  
+  const lastDate = new Date(lastInvestmentDate);
+  const now = new Date();
+  
+  // Remettre à minuit le jour suivant
+  const nextInvestmentDate = new Date(lastDate);
+  nextInvestmentDate.setDate(nextInvestmentDate.getDate() + 1);
+  nextInvestmentDate.setHours(0, 0, 0, 0);
+  
+  const timeLeft = nextInvestmentDate - now;
+  
+  if (timeLeft <= 0) {
+    return null; // Peut investir maintenant
+  }
+  
+  const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+  const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+  
+  return `${hours}h ${minutes}m`;
+}
+    
+    // ============================================
+    // DÉMARRER L'APPLICATION
+    // ============================================
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+
+</body>
+</html>      
